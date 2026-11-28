@@ -1,23 +1,39 @@
 {
   "expo": {
-    "name": "isnt-behind",
+    "name": "ISN'T BEHIND",
     "slug": "isnt-behind",
     "version": "1.0.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cst.isntbehind",
+      "buildNumber": "1",
+      "infoPlist": {
+        "NSCameraUsageDescription": "El Consorcio Stratton-Tate requiere acceso a la cámara frontal para registrar tu credencial biométrica de operador."
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0A0F18",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.isntbehind"
+      "package": "com.cst.isntbehind",
+      "versionCode": 1,
+      "permissions": [
+        "CAMERA",
+        "VIBRATE",
+        "POST_NOTIFICATIONS",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
+        "android.permission.CAMERA"
+      ]
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -26,7 +42,26 @@
       "expo-font",
       "expo-splash-screen",
       "expo-audio",
-      "expo-status-bar"
-    ]
+      "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "El Consorcio Stratton-Tate requiere acceso a la cámara frontal para registrar tu credencial biométrica de operador."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#2E86C1"
+        }
+      ],
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8b5708f9-ff07-44eb-8547-5ed53ee31a7b"
+      }
+    }
   }
 }
